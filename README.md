@@ -27,27 +27,26 @@ Check your setup:
 flutter doctor
 ```
 
-## Generate platform scaffolding (first run only)
+## Quick Start
 
-This source bundle contains the app code. Generate the Android and Web runner
-folders using your installed Flutter SDK from inside the extracted folder:
+Platform scaffolding for Android and Web is already included in this repository.
 
-```bash
-flutter create --platforms=android,web .
-```
-
-Then fetch packages:
-
+1. Install dependencies:
 ```bash
 flutter pub get
 ```
 
-## Run on Web
-
+2. Run on Web:
 ```bash
-flutter pub get
 flutter run -d chrome
 ```
+
+3. Run on Android:
+```bash
+flutter run -d <device-id>
+```
+
+4. **Try Demo Data**: In the app's top-right menu (⋮), tap **Load Demo Data** to immediately populate sample customers (Ramesh, Suresh, Priya), inventory (Rice, Tata Salt, Sugar), and ledger entries to test voice commands!
 
 ## Run on Android
 

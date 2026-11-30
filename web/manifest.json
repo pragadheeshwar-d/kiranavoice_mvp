@@ -1,0 +1,11 @@
+{
+    "name": "KiranaVoice",
+    "short_name": "KiranaVoice",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#14532D",
+    "theme_color": "#14532D",
+    "description": "Free Tamil and Tanglish voice-first kirana shop ledger MVP.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false
+}

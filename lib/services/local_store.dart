@@ -144,4 +144,68 @@ class LocalStore {
     products[index] = products[index].copyWith(needsRestock: value);
     await _save();
   }
+
+  Future<void> deleteCustomer(String customerId) async {
+    customers.removeWhere((c) => c.id == customerId);
+    entries.removeWhere((e) => e.customerId == customerId);
+    await _save();
+  }
+
+  Future<void> deleteProduct(String productId) async {
+    products.removeWhere((p) => p.id == productId);
+    await _save();
+  }
+
+  Future<void> clearAll() async {
+    customers.clear();
+    products.clear();
+    entries.clear();
+    await _save();
+  }
+
+  Future<void> loadSampleData() async {
+    customers.clear();
+    products.clear();
+    entries.clear();
+
+    final now = DateTime.now();
+    final ramesh = Customer(id: 'c_ramesh', name: 'Ramesh', phone: '9876543210', createdAt: now);
+    final suresh = Customer(id: 'c_suresh', name: 'Suresh', phone: '9123456789', createdAt: now);
+    final priya = Customer(id: 'c_priya', name: 'Priya', phone: '9840123456', createdAt: now);
+    customers.addAll([ramesh, suresh, priya]);
+
+    final rice = Product(id: 'p_rice', name: 'Rice', quantity: 25, unit: 'kg', lowStockAt: 10);
+    final salt = Product(id: 'p_salt', name: 'Tata Salt', quantity: 2, unit: 'pcs', lowStockAt: 5, needsRestock: true);
+    final sugar = Product(id: 'p_sugar', name: 'Sugar', quantity: 15, unit: 'kg', lowStockAt: 5);
+    final toorDal = Product(id: 'p_toor', name: 'Toor Dal', quantity: 8, unit: 'kg', lowStockAt: 4);
+    final oil = Product(id: 'p_oil', name: 'Sunflower Oil', quantity: 3, unit: 'litre', lowStockAt: 5);
+    products.addAll([rice, salt, sugar, toorDal, oil]);
+
+    entries.add(LedgerEntry(
+      id: 'e_1',
+      customerId: ramesh.id,
+      type: EntryType.credit,
+      amountPaise: 24000,
+      createdAt: now.subtract(const Duration(hours: 3)),
+      note: 'Grocery credit',
+    ));
+    entries.add(LedgerEntry(
+      id: 'e_2',
+      customerId: priya.id,
+      type: EntryType.credit,
+      amountPaise: 15000,
+      createdAt: now.subtract(const Duration(days: 1)),
+      note: 'Provisions',
+    ));
+    entries.add(LedgerEntry(
+      id: 'e_3',
+      customerId: priya.id,
+      type: EntryType.payment,
+      amountPaise: 5000,
+      createdAt: now.subtract(const Duration(hours: 1)),
+      note: 'Partial cash payment',
+    ));
+
+    await _save();
+  }
 }

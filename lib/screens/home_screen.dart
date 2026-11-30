@@ -201,6 +201,89 @@ class _HomeScreenState extends State<HomeScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
+  Future<void> _loadSampleData() async {
+    await _store.loadSampleData();
+    if (mounted) {
+      setState(() {});
+      _showMessage('Sample kirana data loaded! Try the voice commands.');
+    }
+  }
+
+  Future<void> _clearAllData() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear all data?'),
+        content: const Text('This will remove all customers, products, and ledger transactions.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Clear All'),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) {
+      await _store.clearAll();
+      if (mounted) {
+        setState(() {});
+        _showMessage('All data cleared.');
+      }
+    }
+  }
+
+  Future<void> _deleteCustomer(Customer customer) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Delete ${customer.name}?'),
+        content: const Text('This will also remove all transactions for this customer.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) {
+      await _store.deleteCustomer(customer.id);
+      if (mounted) {
+        setState(() {});
+        _showMessage('${customer.name} deleted.');
+      }
+    }
+  }
+
+  Future<void> _deleteProduct(Product product) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Delete ${product.name}?'),
+        content: const Text('This will remove this product from inventory.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) {
+      await _store.deleteProduct(product.id);
+      if (mounted) {
+        setState(() {});
+        _showMessage('${product.name} deleted.');
+      }
+    }
+  }
+
   String _rupees(int paise) => '₹${(paise / 100).toStringAsFixed(2)}';
 
   @override
@@ -218,8 +301,34 @@ class _HomeScreenState extends State<HomeScreen> {
         ]),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Center(child: Text('தமிழ் • Tanglish', style: Theme.of(context).textTheme.labelMedium)),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Options',
+            icon: const Icon(Icons.more_vert),
+            onSelected: (val) {
+              if (val == 'demo') _loadSampleData();
+              if (val == 'clear') _clearAllData();
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: 'demo',
+                child: Row(children: [
+                  Icon(Icons.auto_awesome, size: 20, color: Color(0xFF14532D)),
+                  SizedBox(width: 10),
+                  Text('Load Demo Data'),
+                ]),
+              ),
+              PopupMenuItem(
+                value: 'clear',
+                child: Row(children: [
+                  Icon(Icons.delete_outline, size: 20, color: Colors.red),
+                  SizedBox(width: 10),
+                  Text('Clear All Data'),
+                ]),
+              ),
+            ],
           ),
         ],
       ),
@@ -379,7 +488,11 @@ class _HomeScreenState extends State<HomeScreen> {
         Text('Customers', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         if (sorted.isEmpty)
-          const _EmptyState(text: 'No customers yet. Use the Customer button to add one.')
+          _EmptyState(
+            text: 'No customers yet. Use the Customer button to add one or load sample data.',
+            onAction: _loadSampleData,
+            actionLabel: 'Load Sample Customers',
+          )
         else
           ...sorted.map((customer) {
             final balance = _store.balancePaise(customer.id);
@@ -392,10 +505,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     leading: CircleAvatar(child: Text(customer.name.isNotEmpty ? customer.name[0].toUpperCase() : '?')),
                     title: Text(customer.name, style: const TextStyle(fontWeight: FontWeight.bold)),
                     subtitle: Text(customer.phone.isEmpty ? 'Customer ledger' : customer.phone),
-                    trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Text(_rupees(balance), style: TextStyle(fontWeight: FontWeight.bold, color: balance > 0 ? Colors.red.shade700 : Colors.green.shade700)),
-                      const Text('Outstanding', style: TextStyle(fontSize: 11)),
-                    ]),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                          Text(_rupees(balance), style: TextStyle(fontWeight: FontWeight.bold, color: balance > 0 ? Colors.red.shade700 : Colors.green.shade700)),
+                          const Text('Outstanding', style: TextStyle(fontSize: 11)),
+                        ]),
+                        IconButton(
+                          icon: const Icon(Icons.delete_outline, size: 20, color: Colors.grey),
+                          tooltip: 'Delete customer',
+                          onPressed: () => _deleteCustomer(customer),
+                        ),
+                      ],
+                    ),
                   ),
                   Row(children: [
                     Expanded(child: OutlinedButton.icon(
@@ -426,7 +549,11 @@ class _HomeScreenState extends State<HomeScreen> {
         Text('Inventory', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         if (sorted.isEmpty)
-          const _EmptyState(text: 'No products yet. Use the Product button to add stock items.')
+          _EmptyState(
+            text: 'No products yet. Use the Product button to add stock items or load sample data.',
+            onAction: _loadSampleData,
+            actionLabel: 'Load Sample Inventory',
+          )
         else
           ...sorted.map((product) {
             final low = product.quantity <= product.lowStockAt;
@@ -445,6 +572,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text('${product.quantity} ${product.unit}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                       if (low) const Text('LOW STOCK', style: TextStyle(color: Colors.red, fontSize: 10, fontWeight: FontWeight.bold)),
                     ]),
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, size: 20, color: Colors.grey),
+                      tooltip: 'Delete product',
+                      onPressed: () => _deleteProduct(product),
+                    ),
                   ]),
                   const SizedBox(height: 10),
                   Row(children: [
@@ -482,7 +614,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class _EmptyState extends StatelessWidget {
   final String text;
-  const _EmptyState({required this.text});
+  final VoidCallback? onAction;
+  final String? actionLabel;
+  const _EmptyState({required this.text, this.onAction, this.actionLabel});
 
   @override
   Widget build(BuildContext context) => Container(
@@ -492,6 +626,14 @@ class _EmptyState extends StatelessWidget {
       const Icon(Icons.store_mall_directory_outlined, size: 36, color: Color(0xFF14532D)),
       const SizedBox(height: 10),
       Text(text, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade700)),
+      if (onAction != null && actionLabel != null) ...[
+        const SizedBox(height: 14),
+        FilledButton.tonalIcon(
+          onPressed: onAction,
+          icon: const Icon(Icons.auto_awesome, size: 18),
+          label: Text(actionLabel!),
+        ),
+      ],
     ]),
   );
 }

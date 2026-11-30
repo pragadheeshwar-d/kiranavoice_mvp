@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KiranaVoice — Pitch Deck</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 18mm 18mm 18mm;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    line-height: 1.5;
+    font-size: 13.5px;
+  }
+  .page {
+    page-break-after: always;
+    min-height: 250mm;
+    position: relative;
+    padding-bottom: 20px;
+  }
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  .header {
+    border-bottom: 2px solid #14532d;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #14532d;
+    letter-spacing: -0.5px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .badge {
+    background: #eaf6ed;
+    color: #14532d;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+  }
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 18px;
+    background: #14532d;
+    border-radius: 2px;
+  }
+  p {
+    margin-bottom: 10px;
+    color: #334155;
+    text-align: justify;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+    margin-bottom: 14px;
+  }
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .card-highlight {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .card-warn {
+    background: #fef2f2;
+    border-color: #fecaca;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .stat-box {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .stat-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #14532d;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  ul {
+    margin-left: 18px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  .highlight-quote {
+    background: #f0fdf4;
+    border-left: 4px solid #14532d;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-style: italic;
+    color: #14532d;
+    font-weight: 500;
+    border-radius: 0 6px 6px 0;
+  }
+  .footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 8px 10px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  th {
+    background: #f1f5f9;
+    color: #1e293b;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: EXECUTIVE SUMMARY & PROBLEM -->
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="badge">KiranaVoice • Product Pitch Deck</div>
+      <div class="title">KiranaVoice (கிரானா வாய்ஸ்)</div>
+      <div class="subtitle">Voice-First Vernacular Shop Ledger for India's 12 Million+ Kirana Stores</div>
+    </div>
+    <div style="text-align: right;">
+      <span style="font-weight: 700; color: #14532d;">MVP Submission</span><br>
+      <span style="color: #64748b; font-size: 12px;">November 2026</span>
+    </div>
+  </div>
+
+  <h2>1. Executive Summary</h2>
+  <p>
+    In India, over <strong>12 million traditional kirana (neighborhood grocery) stores</strong> generate more than <strong>80% of the country's $600B+ grocery retail market</strong>. Over 70% of these transactions depend on credit ("udhaar"). Yet, the overwhelming majority of small shopkeepers still track this credit in worn paper notebooks (<em>Bahi Khata</em>), leading to severe revenue leakage, calculation errors, and checkout delays.
+  </p>
+  <p>
+    <strong>KiranaVoice</strong> is a free, local-first voice ledger designed specifically for grassroots Indian shopkeepers. By allowing merchants to speak naturally in <strong>Tamil and Tanglish</strong> ("<em>Ramesh ku 240 rooba udhaar add pannu</em>"), KiranaVoice enables 100% hands-free bookkeeping, instantaneous customer balance inquiries, and real-time inventory tracking with zero cloud fees, zero typing, and zero internet dependency.
+  </p>
+
+  <h2>2. The Problem We Are Solving</h2>
+  <div class="grid-2">
+    <div class="card card-warn">
+      <h3>The Reality of Paper Ledgers (Bahi Khata)</h3>
+      <ul>
+        <li><strong>Friction During Rush Hours:</strong> Shopkeepers weigh pulses, pack provisions, and handle cash simultaneously. Stopping to write ₹30 udhaar creates long lines.</li>
+        <li><strong>Forgotten & Lost Credit:</strong> Busy shopkeepers defer writing entries until closing, frequently forgetting transactions. Small kiranas lose <strong>₹15,000–₹40,000 per year</strong> in uncollected debts.</li>
+        <li><strong>Disputes with Customers:</strong> Illegible scribbles result in awkward payment disputes, damaging personal trust between merchant and neighborhood families.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why Existing Apps (Khatabook/OkCredit) Fail</h3>
+      <ul>
+        <li><strong>Typing Barrier:</strong> Navigating multi-level digital keyboards with flour-dusted or wet hands is impractical during active trading hours.</li>
+        <li><strong>English / Formal Hindi UI:</strong> Most platforms ignore regional colloquial dialects (e.g., Tanglish mixture of Tamil + English currency terms).</li>
+        <li><strong>Cloud & Data Trap:</strong> Constant internet requirements, aggressive monetization, spam ads, and invasive permissions cause merchant abandonment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-quote">
+    "A shopkeeper's hands are always dirty from rice, grains, and cash. They do not want another app where they have to type on a glass screen; they want an assistant they can speak to in their own tongue."
+  </div>
+
+  <div class="footer">
+    <span>KiranaVoice Pitch Deck • Section 1: Executive Summary & Problem</span>
+    <span>Page 1 of 4</span>
+  </div>
+</div>
+
+<!-- PAGE 2: TARGET USERS & PRODUCT SOLUTION -->
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="badge">Market & Solution</div>
+      <div class="title">Users & The KiranaVoice Experience</div>
+      <div class="subtitle">Designed for grassroots merchants who think and speak in vernacular dialects</div>
+    </div>
+    <div style="text-align: right;">
+      <span style="font-weight: 700; color: #14532d;">Target: Tier 2/3 & Rural</span>
+    </div>
+  </div>
+
+  <h2>3. Who Are Our Users?</h2>
+  <p>
+    Our primary users are <strong>independent micro-retailers</strong>: neighborhood provision stores, tea stalls, ration distributors, and vegetable vendors across Tamil Nadu and South India.
+  </p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>User Persona: "Murugan Annachi" (Age 42)</h3>
+      <p style="font-size: 12.5px; margin-bottom: 6px;">Runs a 200 sq.ft. provision store in Madurai. Manages 180 regular customers, 120 of whom maintain running credit tabs.</p>
+      <ul style="font-size: 12.5px;">
+        <li><strong>Digital Literacy:</strong> Uses WhatsApp for family chats, YouTube for entertainment, and phonePe QR for payments. Does not use spreadsheets or complex ERPs.</li>
+        <li><strong>Primary Language:</strong> Tamil and colloquial Tanglish ("kadan", "udhaar", "balance", "rooba", "stock").</li>
+        <li><strong>Core Need:</strong> Speed. Needs to record ₹80 udhaar in 3 seconds without putting down goods.</li>
+      </ul>
+    </div>
+    <div class="card card-highlight">
+      <h3>Market Sizing</h3>
+      <div class="stat-box">
+        <span class="stat-num">12M+</span>
+        <span class="stat-label">Kirana stores in India (80%+ grocery share)</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">850,000+</span>
+        <span class="stat-label">Micro-retailers in Tamil Nadu alone</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">70%</span>
+        <span class="stat-label">Transactions involving customer credit</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. The KiranaVoice Solution</h2>
+  <p>
+    KiranaVoice transforms any budget Android device or Chrome web browser into a responsive, spoken shop assistant:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">What the Merchant Says</th>
+        <th style="width: 22%;">System Action</th>
+        <th>What KiranaVoice Confirms (Audio + Screen)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><em>"Ramesh ku 240 rooba udhaar add pannu"</em></td>
+        <td>Parses customer name & amount; logs credit</td>
+        <td><strong>"Ramesh ku 240.00 rupees udhaar add panniyachu."</strong> (Spoken via TTS)</td>
+      </tr>
+      <tr>
+        <td><em>"Ramesh balance evlo"</em></td>
+        <td>Calculates customer outstanding net ledger</td>
+        <td><strong>"Ramesh balance: 240.00 rupees."</strong> (Spoken verification)</td>
+      </tr>
+      <tr>
+        <td><em>"Ramesh 100 rooba kuduthaar"</em></td>
+        <td>Records cash repayment; updates ledger</td>
+        <td><strong>"Ramesh payment 100.00 rupees recorded."</strong></td>
+      </tr>
+      <tr>
+        <td><em>"Tata salt restock add pannu"</em></td>
+        <td>Flags low-stock item in restock list</td>
+        <td><strong>"Tata salt restock list-la add panniyachu."</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>Acoustic Transparency:</strong> When KiranaVoice speaks back the confirmation aloud, the customer standing across the counter hears it directly, completely eliminating trust friction and disputes.</li>
+    <li><strong>Review Before Commit:</strong> Every spoken command is transcribed into an editable field before submission. If ambient noise misinterprets a number, the shopkeeper can tap and adjust.</li>
+  </ul>
+
+  <div class="footer">
+    <span>KiranaVoice Pitch Deck • Section 2: Users & Product Solution</span>
+    <span>Page 2 of 4</span>
+  </div>
+</div>
+
+<!-- PAGE 3: TECHNICAL ARCHITECTURE & DEPENDENCIES -->
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="badge">Architecture & Reliability</div>
+      <div class="title">What KiranaVoice Depends On</div>
+      <div class="subtitle">Zero cloud subscriptions, zero vendor lock-in, and total offline privacy</div>
+    </div>
+    <div style="text-align: right;">
+      <span style="font-weight: 700; color: #14532d;">Built on Flutter</span>
+    </div>
+  </div>
+
+  <h2>5. System Architecture & Technical Stack</h2>
+  <p>
+    KiranaVoice is deliberately engineered with a <strong>local-first, deterministic stack</strong>. We purposely avoided expensive third-party LLM APIs and heavy cloud infrastructures that require high latency, recurring subscription costs, and perpetual internet connections.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Client-Side Layer (Flutter & Dart 3.3+)</h3>
+      <ul>
+        <li><strong>Cross-Platform Core:</strong> Single shared codebase deploying to native Android APKs (API 23+) and Progressive Web Apps (Chrome/Edge).</li>
+        <li><strong>Voice Recognition (<code>speech_to_text</code>):</strong> Utilizes device-native Google Speech Engine with <code>ta-IN</code> locale, supporting offline speech recognition models on modern Android devices.</li>
+        <li><strong>Speech Synthesis (<code>flutter_tts</code>):</strong> Provides instant audio feedback in Tamil and Indian English accents without streaming external audio packets.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Data Storage & Parsing Engine</h3>
+      <ul>
+        <li><strong>Deterministic Rule-Based Parser:</strong> Proprietary regex and token parsing engine that extracts customer identities, monetary amounts, and transaction intents without LLM hallucinations.</li>
+        <li><strong>Local Persistence (<code>SharedPreferences</code>):</strong> Atomic JSON serialization directly on the merchant's physical handset. No user data is ever sent to third-party ad networks or remote servers.</li>
+        <li><strong>Instant Zero-Command Scaffolding:</strong> Fully self-contained repository with Docker containerization (Nginx) for one-command reviewer verification.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>6. Hardware & Platform Dependencies</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Dependency</th>
+        <th>Fallback / Reliability Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Operating Environment</strong></td>
+        <td>Android 6.0+ (Marshmallow) or Web Browser</td>
+        <td>Runs seamlessly on low-cost ₹6,000 Android phones and shop POS tablets.</td>
+      </tr>
+      <tr>
+        <td><strong>Microphone Input</strong></td>
+        <td>Device built-in microphone</td>
+        <td>Full manual touch UI fallback: buttons to add udhaar and payments directly.</td>
+      </tr>
+      <tr>
+        <td><strong>Network Connectivity</strong></td>
+        <td><strong>None required for core operations</strong></td>
+        <td>100% operational offline in rural markets and basements with poor cellular signal.</td>
+      </tr>
+      <tr>
+        <td><strong>External APIs</strong></td>
+        <td><strong>Zero paid cloud APIs</strong></td>
+        <td>No OpenAI token billing, no Firebase quotas, zero operational maintenance overhead.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-quote">
+    "By keeping KiranaVoice completely offline and free of monthly API charges, we can sustainably distribute it to millions of small shopkeepers without charging them a single rupee."
+  </div>
+
+  <div class="footer">
+    <span>KiranaVoice Pitch Deck • Section 3: Architecture & Dependencies</span>
+    <span>Page 3 of 4</span>
+  </div>
+</div>
+
+<!-- PAGE 4: LAUNCH PLAN & BUSINESS ROADMAP -->
+<div class="page">
+  <div class="header">
+    <div>
+      <div class="badge">Go-To-Market & Growth</div>
+      <div class="title">Launch Plan & Roadmap</div>
+      <div class="subtitle">A realistic, ground-up rollout strategy designed for rural and semi-urban distribution</div>
+    </div>
+    <div style="text-align: right;">
+      <span style="font-weight: 700; color: #14532d;">12-Month Execution</span>
+    </div>
+  </div>
+
+  <h2>7. Phase-Wise Launch Plan</h2>
+  <div class="grid-2">
+    <div class="card card-highlight">
+      <h3>Phase 1: Hyperlocal Pilot (Months 1–3)</h3>
+      <ul>
+        <li><strong>Geography:</strong> 150 pilot stores in Madurai and Coimbatore wholesale market clusters (Mattuthavani & Big Bazaar St).</li>
+        <li><strong>On-Ground Feedback:</strong> In-person observation of peak morning/evening rush hours to tune Tanglish colloquial synonyms.</li>
+        <li><strong>Metrics:</strong> Daily Active Usage (DAU) &gt; 65%, average transaction capture time &lt; 4 seconds.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phase 2: Distributor Network (Months 4–7)</h3>
+      <ul>
+        <li><strong>Wholesale Channel Distribution:</strong> Partner with regional FMCG and grain wholesale stockists. Wholesalers benefit when retail kiranas collect credit faster and settle supply bills on time.</li>
+        <li><strong>Merchant WhatsApp Groups:</strong> Viral peer-to-peer sharing of the lightweight Android APK with Tamil explainer reels.</li>
+        <li><strong>Milestone:</strong> 15,000 active retail merchants across Tamil Nadu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Phase 3: Hardware & UPI Sync (Months 8–10)</h3>
+      <ul>
+        <li><strong>Bluetooth Thermal Printer Integration:</strong> One-tap printing of paper receipts for customers who demand physical bills.</li>
+        <li><strong>WhatsApp Deep-Link Reminders:</strong> Free pre-filled payment reminders that open WhatsApp with a UPI payment link directly to the merchant's UPI VPA.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Phase 4: Multi-Language Scale (Months 11–12)</h3>
+      <ul>
+        <li>Expand grammar rules and audio locales to Telugu (Andhra/Telangana), Kannada (Karnataka), and Malayalam (Kerala).</li>
+        <li>Targeting 100,000+ active South Indian grassroots shopkeepers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>8. Sustainability & Business Model</h2>
+  <ul>
+    <li><strong>Core Ledger is Free Forever:</strong> The voice ledger, customer accounts, and offline inventory remain completely free, guaranteeing high retention and viral organic trust.</li>
+    <li><strong>Value-Add Revenue (B2B):</strong>
+      <ol style="margin-left: 20px; margin-top: 4px;">
+        <li><em>Affiliate Hardware:</em> Bundled sale of branded 58mm Bluetooth thermal printers (₹1,499 one-time).</li>
+        <li><em>Automated WhatsApp SMS Reminders:</em> Optional ₹99/month add-on for automated scheduled SMS/WhatsApp balance alerts to customers.</li>
+        <li><em>FMCG Restock Insights:</em> Aggregated, anonymized demand data on fast-moving consumer goods to help regional brands optimize distribution.</li>
+      </ol>
+    </li>
+  </ul>
+
+  <div class="footer">
+    <span>KiranaVoice Pitch Deck • Section 4: Launch Plan & Business Model</span>
+    <span>Page 4 of 4</span>
+  </div>
+</div>
+
+</body>
+</html>

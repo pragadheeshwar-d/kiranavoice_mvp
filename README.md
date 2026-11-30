@@ -48,6 +48,23 @@ flutter run -d <device-id>
 
 4. **Try Demo Data**: In the app's top-right menu (⋮), tap **Load Demo Data** to immediately populate sample customers (Ramesh, Suresh, Priya), inventory (Rice, Tata Salt, Sugar), and ledger entries to test voice commands!
 
+## Run with Docker (One-Command Start)
+
+You can launch the web application in a container with a single command:
+
+```bash
+docker compose up
+```
+
+Or build and run using Docker CLI:
+
+```bash
+docker build -t kiranavoice .
+docker run -p 8080:80 kiranavoice
+```
+
+Open `http://localhost:8080` in your web browser.
+
 ## Run on Android
 
 Enable USB debugging or start an Android emulator:
